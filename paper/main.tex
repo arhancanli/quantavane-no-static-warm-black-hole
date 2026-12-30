@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Om}{\Omega}\newcommand{\om}{\omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\ev}[1]{\langle #1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\WF}{\operatorname{WF}}\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\Tcl}{T^{\mathrm{cl}}}\newcommand{\eps}{\varepsilon}\newcommand{\M}{\mathcal M}\newcommand{\Nn}{\mathcal N}
+\newcommand{\up}{\mathrm{up}}\newcommand{\dn}{\mathrm{down}}\newcommand{\out}{\mathrm{out}}\newcommand{\inn}{\mathrm{in}}\newcommand{\vac}{\mathrm{vac}}
+\emergencystretch=1.8em
+\title{\vspace{-14mm}Asymptotically flat static black holes with\\ non-zero surface gravity do not solve\\ the semiclassical Einstein equation}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider static, asymptotically flat (with control of derivatives) black holes with a regular future horizon, in semiclassical gravity with free quantum fields. For massless scalar fields we prove: if the semiclassical Einstein equation holds at large distances, then the surface gravity $\kappa$ is zero, for every stationary state of Hadamard type. The state need not be Gaussian, incoming and outgoing radiation may be correlated, and no past horizon is assumed. We treat spherical holes with arbitrary curvature coupling and, for minimal coupling, holes of any shape; there we use a theorem of Rellich type by Ito and Skibsted. The reason is that a horizon with $\kappa>0$ fills all modes that leave it thermally in every regular state, and that positivity turns this into a lower bound for the energy density. For a spherical background and minimal coupling $4\pi r^2\rho$ is eventually at least one half of Hawking's luminosity, and asymptotic flatness does not allow this. In this case the state need not be stationary, if the equation holds outside and across the horizon. With spherical symmetry the theorem also holds for photons, massless Dirac fields and minimally coupled massive scalar fields. The physical picture is old. The theorem concerns exact solutions out to infinity and says nothing about the process of evaporation. The least density allowed is very small: for a solar mass it contains the mass of the hole only within $10^{83}$ metres. Rotating holes remain open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The statement}
+In semiclassical gravity the metric is classical and the matter is a quantum field on it. The two are coupled by
+\begin{equation}\label{sce} G_{ab}=8\pi G\,\bigl(\ev{T_{ab}}+\Tcl_{ab}\bigr), \end{equation}
+where $\ev{T_{ab}}$ is the renormalised expectation value of the stress tensor in a state of the quantum field, and $\Tcl$ stands for classical matter. We ask whether a black hole can be at rest: is there a static, asymptotically flat solution of (\ref{sce}) with a horizon of surface gravity $\kappa>0$, for \emph{some} state of the field? The physical expectation is no. A horizon of surface gravity $\kappa$ has the temperature $\kappa/2\pi$ (Hawking \cite{Ha}), the hole radiates, and it can be in equilibrium only with a heat bath, which has to be enclosed in a box (York \cite{Yo}). The static vacuum, which has no radiation, is singular at the horizon (Fulling \cite{Fu}, Christensen and Fulling \cite{CF}). This picture speaks about particular states. A proof has to exclude all of them, also those in which the incoming radiation is correlated with the outgoing one. Such correlations are not harmless: at a given frequency the incoming modes can be chosen such that no radiation leaves the hole, although the horizon is thermal (Section~\ref{sec:density}).
+
+The precise hypotheses (A), (A$_\delta$), (H), (S), (E) are in Section~\ref{sec:set}. In words: the metric is static, spherically symmetric and asymptotically flat, with some control of derivatives; the future horizon is regular; the state is invariant under time translations and of Hadamard type at large distances and near one sphere of the horizon; and equation (\ref{sce}) holds at large distances, without cosmological constant and with classical matter whose stress tensor falls off faster than $r^{-2}$. The usual freedom in the definition of $\ev{T_{ab}}$ makes no difference.
+
+\begin{theorem}\label{A} Let $\phi$ be a massless scalar field, $\Box\phi=\xi R\phi$. Assume \textup{(H)}, \textup{(S)}, \textup{(E)}, and \textup{(A)} if $\xi=0$ or \textup{(A$_\delta$)} for some $\delta\in(0,1)$ if $\xi\ne0$. Then $\kappa=0$. The same is true for finitely many such fields, if either all $\xi_i=0$, or \textup{(A$_\delta$)} holds and the $\xi_i$ are all equal or all satisfy $|\xi_i|<\frac14$.
+\end{theorem}
+
+The proof uses two regions only, the neighbourhood of infinity and the neighbourhood of one sphere of the future horizon, and the field equation of $\phi$ in between. It has three steps. (1)~At large distances the energy density is bounded below by the occupation of the modes of negative frequency, up to an error of the order $r^{-4}\log r$. This is the absolute quantum energy inequality of Christopher Fewster and Calvin Smith \cite{FS}, in which we keep a positive term that is usually dropped. By (\ref{sce}) and asymptotic flatness these modes are therefore empty at infinity (Lemma~\ref{L2}). (2)~In each partial wave the field equation is an ordinary differential equation in the radius, and an elementary estimate carries the emptiness from infinity to every point outside the hole (Lemma~\ref{L3}). (3)~At the horizon the Hadamard form gives in the limit a thermal state with occupied negative frequencies, for every state (Lemma~\ref{L4}). This is the idea of Haag, Narnhofer and Stein \cite{HNS}, Fredenhagen and Haag \cite{FH}, and Moretti and Pinamonti \cite{MP}. For $\kappa>0$ the steps (2) and (3) contradict each other.
+
+The steps (1) and (2) do not need a horizon. They say that the state of the field around a static isolated body is determined:
+
+\begin{corollary}\label{star} Let the spacetime be static and spherically symmetric, with a regular centre or with a future horizon, let \textup{(E)} hold with \textup{(A)} for $\xi=0$ or \textup{(A$_\delta$)} for $\xi\neq0$, and let the state be stationary and of Hadamard type at large distances. Then the two-point function is $W_{\vac}+W_0$, where $W_{\vac}$ is the static vacuum (the positive frequency part of the commutator) and $W_0$ does not depend on time.
+\end{corollary}
+
+In the literature on semiclassical stars and horizonless objects \cite{Ar1,Ar2,Fa} the static vacuum is taken as an input. The corollary says that for exact static solutions of this kind there is no other choice, up to static classical fields.
+
+On a fixed background, without the equation (\ref{sce}), the same method gives an explicit bound for the energy density $\rho$. Let $G_l(\om)$ be the transmission probability of the $l$-th partial wave.
+
+\begin{theorem}\label{B} Let $\xi=0$, and assume \textup{(A)}, \textup{(H)} with $\kappa>0$, and \textup{(S)}. Then
+\begin{align}\label{Bb} \liminf_{r\to\infty}4\pi r^2\rho&\ \ge\ \sum_{l\ge0}\frac{2l+1}{2\pi}\int_0^\infty\frac{\om}{e^{2\pi\om/\kappa}-1}\,\frac{G_l(\om)}{2-G_l(\om)}\,d\om\\
+\label{Be} &\ \ge\ \sum_{l\ge0}\frac{2l+1}{2\pi}\int_0^\infty\frac{\om}{e^{2\pi\om/\kappa}-1}\,\frac{d\om}{\cosh(I_l/\om)},\qquad I_l=\int_{-\infty}^\infty\Bigl|\frac{l(l+1)F}{r^2}+\frac{r''}r\Bigr|\,dx .
+\end{align}
+If moreover there is no net flux of energy, $\ev{T_{tr}}=0$ at large $r$, then for every $q\in(-1,1)$
+\begin{equation}\label{Bz} \liminf_{r\to\infty}4\pi r^2\rho\ \ge\ \sum_{l\ge0}\frac{2l+1}{2\pi}\int_0^\infty\frac{\om}{e^{2\pi\om/\kappa}-1}\,\frac{(1-q^2)\,G_l(\om)}{2-(1+q)G_l(\om)}\,d\om . \end{equation}
+\end{theorem}
+
+Here $F$, $r$ and $x$ are as in (\ref{metric}). Hawking's luminosity is the same sum with $G_l$ in place of $G_l/(2-G_l)$. Since $G/(2-G)>G/2$, the density at large distances is eventually at least \emph{one half} of the density of Hawking's radiation. For the Schwarzschild metric the bound (\ref{Bb}) is $0.708$ and the bound (\ref{Bz}), with the best $q$, is $0.762$ of Hawking's value (numerical, Section~\ref{sec:density}).
+
+In Theorem~\ref{A} we assumed that the state is stationary. For $\xi=0$ this can be avoided, if (\ref{sce}) holds everywhere outside the hole and a little behind the horizon.
+
+\begin{theorem}\label{C} Let $\xi=0$. Let the metric satisfy \textup{(A)} and \textup{(H)}, let it be static also in a collar behind the horizon, and let the two-point function be of Hadamard type outside the hole and in the collar for all late times $v$, not necessarily stationary. If \textup{(\ref{sce})} holds there with a classical part $\Tcl$ that does not depend on time and is $o(r^{-2})$, then $\kappa=0$.
+\end{theorem}
+
+So the geometry of an isolated spherical hole with $\kappa>0$ cannot be at rest, whatever the state of the field does. For stationary states and $\xi=0$ spherical symmetry can be dropped. The precise hypotheses are in Section~\ref{sec:nosym}.
+
+\begin{theorem}\label{N} Let $\xi=0$. Let the metric outside a static black hole of any shape be asymptotically flat with a rate, \textup{(A$'_\delta$)}, let \textup{(\ref{sce})} hold at large distances, and let the horizon be regular with constant surface gravity $\kappa$, \textup{(H$'$)}. If the state is stationary and of Hadamard type at large distances and near one point of the horizon, \textup{(S$'$)}, then $\kappa=0$.
+\end{theorem}
+
+Here step (2) is replaced by a theorem of Rellich type on manifolds with ends, due to Kenichi Ito and Erik Skibsted \cite{IS}. Finally, the scalar field can be replaced by other free fields.
+
+\begin{theorem}\label{D} Theorem~\ref{A} holds, with \textup{(A)}, for the free electromagnetic field and for massless Dirac fields. It holds, with \textup{(A$_\delta$)}, for scalar fields with $\xi=0$ and any mass $m\geq0$. It holds, with \textup{(A$_\delta$)}, for the sum of the stress tensors of finitely many (at least one) independent fields of these kinds. The bounds \textup{(\ref{Bb})} and \textup{(\ref{Bz})} hold for the electromagnetic field with $2\sum_{l\ge1}$ in place of $\sum_{l\ge0}$ and with the transmission probabilities of the potential $l(l+1)F/r^2$.
+\end{theorem}
+
+\subsection{What the theorem means, and what it does not mean}\label{sec:mean}
+\emph{Exact solutions.} The theorem is about exact solutions of (\ref{sce}) that are static out to infinity. It does not describe how a hole evaporates, and it does not prove that it does. It excludes one alternative: a hole at rest with $\kappa>0$. Nothing is said about holes with $\kappa=0$. Macroscopic static solutions of this kind are doubtful for other reasons (Anderson, Hiscock and Taylor \cite{AHT}).
+
+\emph{The effect is small.} Let $\hbar=c=G=1$. By (\ref{Bb}) the energy around a Schwarzschild hole of mass $M$ is at least about $5.3\cdot10^{-5}\,r/M^2$ inside a large radius $r$. For one solar mass this is as large as the mass of the hole only at $r\approx2\cdot10^{83}$ metres, and the constant by which such surroundings would keep the metric from becoming flat is about $10^{-80}$. This is the smallest density that the theorem allows; it falls like $1/r^2$. The usual heat bath, the Hartle--Hawking state, has a constant density at large distances, and its mass equals that of a solar-mass hole inside a radius of about $2\cdot10^{30}$ metres, for one scalar field. In every region of astronomical size a hole with suitable thermal surroundings can be an excellent approximate static solution. The theorem says that this approximation cannot be continued to infinity.
+
+\emph{Positivity does the work.} Benito Ju\'arez-Aubry \cite{JA2} constructed for $\xi=\frac12$, near a Cauchy surface of every analytic metric, a two-point function with the correct singularity whose stress tensor is proportional to the metric, up to local curvature terms, and stated that the positivity of these two-point functions ``remains an important open question''. On the Schwarzschild metric Theorem~\ref{A} gives a partial answer: a two-point function of Hadamard type with $\ev{T_{ab}}=0$ at large distances that is invariant under time translations and regular at the future horizon is not positive.
+
+\emph{Approximations.} Taylor, Hiscock and Anderson \cite{THA} found perturbed charged holes with $\kappa>0$ for a massive scalar field, with a local approximation of the stress tensor for large mass. This does not contradict Theorem~\ref{D}: such an approximation leaves out terms of the size $e^{-2\pi m/\kappa}$, and these are the ones that exclude an exact solution.
+
+\subsection{Earlier work}\label{sec:prior}
+The physical picture is folklore since the papers of Hawking \cite{Ha}, Fulling \cite{Fu}, Christensen and Fulling \cite{CF} and York \cite{Yo}. Equation (\ref{sce}) for evaporating holes was studied approximately in the 1980s, among others by Roberto Balbinot \cite{Ba1}. A paper of Balbinot from 1987 \cite{Ba2}, with a title close to ours, was not accessible to us, and we found no abstract or review of it. So we do not know its content. On a fixed background with a bifurcate horizon Bernard Kay and Robert Wald \cite{KW} proved much more about states: a stationary quasifree Hadamard state is unique and thermal on a large algebra of observables, and for some spacetimes, among them Kerr, there is none. They use both horizons and make no statement about the equation for the metric; see also Kay and Lupo \cite{KL}. For a hole formed by collapse Klaus Fredenhagen and Rudolf Haag \cite{FH} derived Hawking's radiation at late times from the short-distance form of the state at the horizon and from a condition on the incoming modes; recent work in this direction is \cite{GMS,Al}. The scaling limit at a horizon goes back to Haag, Narnhofer and Stein \cite{HNS}. Valter Moretti and Nicola Pinamonti \cite{MP} proved it for a large class of states by a local computation, and Kurpicz, Pinamonti and Verch \cite{KPV} for horizons that change with time. Lemma~\ref{L4} is this limit in the simplest situation; we include a short proof. That regular states as in (S) exist on black hole backgrounds was shown by Dappiaggi, Moretti and Pinamonti \cite{DMP} for the Unruh state on Schwarzschild spacetime and by Ko Sanders \cite{Sa1} and Christian G\'erard \cite{Ge} for Hartle--Hawking--Israel states.
+
+Quantum energy inequalities for the fields considered here are due to Fewster and Smith \cite{FS}, Fewster and Pfenning \cite{FP} and Smith \cite{Sm}. For $\xi\ne0$ averages of the energy density are not bounded below by a constant that does not depend on the state (Fewster and Osterbrink \cite{FO}); Lemma~\ref{L2} avoids this by using the trace of (\ref{sce}) and a bound for $\ev{\phi^2}$. Marecki \cite{Ma} applied quantum inequalities to ground states around compact objects. The bound that leads from (\ref{Bb}) to (\ref{Be}) is that of Petarpa Boonserm and Matt Visser \cite{BV}.
+
+Static solutions of (\ref{sce}) without a hole were studied rigorously by Sanders \cite{Sa2} and Ju\'arez-Aubry \cite{JA1}; the latter characterised the states for which the constraints propagate as time-translation invariant ones. A review is \cite{JA3}. Approximate static solutions were studied by Arrechea, Barcel\'o, Carballo-Rubio and Garay \cite{Ar1,Ar2}, by Fabbri, Farese, Navarro-Salas and Olmo \cite{Fa}, and, for holes in a cavity, in \cite{Yo,AHWY}. For evaporating holes see \cite{MPRZ,JV,RM,LT} and the review \cite{dR}.
+
+\emph{Search.} On 30 December 2026 we looked through the following lists: in INSPIRE the papers that cite those of Kay and Wald, Fredenhagen and Haag, Haag, Narnhofer and Stein, Moretti and Pinamonti, Kurpicz, Pinamonti and Verch, Christensen and Fulling, York, Sanders, G\'erard, Ju\'arez-Aubry, Dappiaggi, Moretti and Pinamonti, Fewster and Smith, Fewster and Pfenning, Smith, and Anderson, Hiscock and Taylor (long lists only partly, the newest first), and the titles with the words ``semiclassical Einstein''; the same words in zbMATH; the words ``semiclassical'' and ``Einstein'' or ``gravity'' in titles in DataCite since June 2025 (150 of 170 titles); the arXiv listings of one week in gr-qc and, in part, in math-ph; and fifty entries with the word ``semiclassical'' in the public repository \texttt{OpenRSI-Foundation/physics-commons}. We read titles, and the abstracts that seemed relevant. HAL and Zenodo were not searched. We have not found Theorems~\ref{A}, \ref{B}, \ref{C}, \ref{N} or \ref{D} there. Such a search can miss papers, and we are grateful for references.
+
+\section{Setting}\label{sec:set}
+From now on $\hbar=c=k_B=1$; the signature is $(-,+,+,+)$. The exterior region is $D=\R_t\times\R_x\times S^2$ with
+\begin{equation}\label{metric} g=F(x)\,(-dt^2+dx^2)+r(x)^2\,d\Om^2,\qquad F>0,\ r>0\ \text{smooth.} \end{equation}
+The function $r$ need not be monotone. A prime on a function of $x$ means $d/dx$, so $r'=dr/dx$. We write $u=t-x$, $v=t+x$, and $\alpha_s$ for the time translation $t\mapsto t+s$. For a spacetime without horizon $x$ runs over $(0,\infty)$ and $x=0$ is a regular centre.
+
+\paragraph{(A) Asymptotic flatness.} As $x\to\infty$, $r\to\infty$ is a coordinate, $g=-F\,dt^2+dr^2/h+r^2d\Om^2$, and for finitely many $k=0,1,\dots,k_0$
+\[ r^k\partial_r^k(F-1)\to0,\qquad r^k\partial_r^k(h-1)\to0 . \]
+\paragraph{(A$_\delta$)} The same, and these quantities are $O(r^{-\delta})$.
+
+Condition (A) says: if the metric around a point at the radius $r$ is rescaled to unit size, it converges to the flat metric with its derivatives. We do not determine the necessary number $k_0$. Schwarzschild and Reissner--Nordstr\"om metrics satisfy (A$_\delta$) for all $\delta<1$; (A$_\delta$) even allows a mass function that grows like $r^{1-\delta}$. What the conditions exclude are metrics with short waves that do not die out in the derivatives. Such waves occur in solutions of (\ref{sce}) when terms of fourth order in the derivatives of the metric are treated without restriction, and Theorem~\ref{A} says nothing about them.
+
+\paragraph{(H) Regular future horizon.} As $x\to-\infty$ there is a smooth coordinate $z>0$, $z\to0$, with
+\[ g=-a(z)\,dv^2+2b(z)\,dv\,dz+r(z)^2d\Om^2,\qquad b>0,\quad a(0)=0,\quad a(z)>0\text{ for }z>0, \]
+and these functions extend smoothly to $z=0$ and a little beyond, with $r(0)>0$. The surface gravity is $\kappa=a'(0)/2b(0)\ge0$. No past horizon and no bifurcation surface is assumed, so holes that were formed in the past and have come to rest are included. Comparison with (\ref{metric}) gives $F=a$ and $dz/dx=a/b$. If $\kappa>0$, then $z=e^{2\kappa x}$ times a positive smooth function of $z$, $F=O(e^{2\kappa x})$, and
+\begin{equation}\label{U} U=-e^{-\kappa u},\qquad v \end{equation}
+together with the angles are regular coordinates across $U=0$; the metric in the $(U,v)$ plane is $-\kappa^{-1}Fe^{\kappa u}\,dU\,dv$, and $Fe^{\kappa u}$ is smooth and positive up to $U=0$.
+
+\paragraph{(S) State.} Let $W(y,y')=\ev{\phi(y)\phi(y')}$ be the two-point function of the field in some state. We use only the following. It solves $(\Box-\xi R)W=0$ in both arguments on $D$; it is positive, $W(\bar f,f)\ge0$ for all test functions; $W(y,y')-W(y',y)=iE(y,y')$, where $E$ is the commutator function fixed by the metric. It is of Hadamard type for large $r$ and in a neighbourhood of one sphere $\{U=0,\,v=v_0\}$ of the horizon: its wave front set $\WF(W)$ consists of pairs $(y,k;y',-k')$ of lightlike covectors with $k$, $k'$ of the time orientation that belongs to positive frequencies \cite{Ra}. And it is stationary, $W(\alpha_sy,\alpha_sy')=W(y,y')$ on $D$. The state need not be Gaussian and $W$ need not be invariant under rotations; a one-point function $\ev\phi\neq0$ is contained in $W$.
+
+\paragraph{(E) Equation.} For large $r$ equation (\ref{sce}) holds. Here $\ev{T_{ab}}$ is defined by point splitting: one subtracts from $W$ a Hadamard parametrix $H$, applies the differential operator of the classical stress tensor
+\begin{equation}\label{Tab} T_{ab}=\partial_a\phi\,\partial_b\phi-\tfrac12g_{ab}(\partial\phi)^2+\xi\,(G_{ab}+g_{ab}\Box-\nabla_a\nabla_b)\phi^2, \end{equation}
+takes the coincidence limit, and adds local curvature terms of dimension four \cite{HW}. The freedom in these terms, and a rescaling of the length in the logarithm of $H$, change nothing in what follows: under (A) they are $o(r^{-4}\log r)$. The total cosmological constant is zero, as (A) requires. The classical part satisfies $\Tcl_{ab}=o(r^{-2})$ in an orthonormal frame, and $O(r^{-2-\delta})$ in the case (A$_\delta$). An electric field $Q/r^2$ is allowed.
+
+\paragraph{Notation.} By positivity the vectors $\phi(f)\Om$ span a Hilbert space with $\ip{\phi(f)\Om}{\phi(g)\Om}=W(\bar f,g)$. If $W$ is stationary, there is a unitary group $e^{iHs}$ on it with $e^{iHs}\phi(f)\Om=\phi(f\circ\alpha_{-s})\Om$; it is strongly continuous because $W$ is a distribution. Let $P_B$ be the spectral projections of $H$. In the static vacuum $H\ge0$. \emph{Negative frequency} means the spectral subspace $H<0$; its vectors carry the thermal occupation. By averaging over the rotation group we may assume that $W$ and $\Tcl$ are invariant under rotations: (S) and (E) are preserved, and $G_{ab}$ does not change.
+
+Let $e_0=F^{-1/2}\partial_t$, $e_1=h^{1/2}\partial_r$, $e_2$, $e_3$ be the static orthonormal frame, and $\rho=\ev{T(e_0,e_0)}$.
+
+\section{An energy inequality that keeps the occupation}\label{sec:qei}
+Consider the static line at the radius $r$ and let $D$ be one of the fields $e_0,\dots,e_3$. The covectors in $\WF(W)$ are lightlike, so $(D\otimes D)W$ can be restricted to the line. The restriction is stationary and positive, so by the theorem of Bochner and Schwartz it equals $\int e^{-i\om(t-t')}d\mu_{D,r}(\om)$ with a positive measure of polynomial growth. For a Borel set $B$, $\mu_{D,r}(B)$ is the norm squared of ``$P_BD\phi\,\Om$'' at the point. Let
+\[ Q_D(r)=\bigl[(D\otimes D)(W-H)\bigr](y,y). \]
+Fix a real $g\in C_c^\infty(-1,1)$ with $\int g^2=1$, put $\hat g(b)=\int g(t)e^{-ibt}dt$ and $K(y)=\frac1\pi\int_y^\infty|\hat g(b)|^2db$. The function $K$ decreases from $K(-\infty)=2$ to $0$.
+
+\begin{lemma}\label{L1} Assume \textup{(A)} and that $W$ is stationary and of Hadamard type for large $r$. There are constants $c,C>0$, independent of the state, such that for all large $r$ and all four $D$
+\begin{equation}\label{qei} Q_D(r)\ \ge\ \int K(cr\om)\,d\mu_{D,r}(\om)\ -\ C\,r^{-4}(1+\log r). \end{equation}
+Under \textup{(A$_\delta$)} the logarithm can be omitted.
+\end{lemma}
+\begin{proof} The parametrix can be chosen such that $H(y,y')-H(y',y)=iE(y,y')$: a parametrix of finite order has this property up to an antisymmetric function of class $C^m$, and one adds half of the defect; this does not change $Q_D$. Let $\tau=cr$ and $g_\tau(t)=\tau^{-1/2}g(t/\tau)$. The kernel $k(t,t')=g_\tau(t)g_\tau(t')\,(D\otimes D)(W-H)$ on the line is symmetric, of class $C^m$ and of compact support. Hence
+\[ Q_D=\int k(t,t)\,dt=\frac1{2\pi}\int_{-\infty}^\infty da\iint k(t,t')e^{-ia(t-t')}dt\,dt'=\frac1\pi\int_0^\infty da\iint k(t,t')e^{-ia(t-t')}dt\,dt' . \]
+For $W$ the inner integral is $\int|\hat g_\tau(a+\om)|^2d\mu_{D,r}(\om)\ge0$, and $\frac1\pi\int_0^\infty|\hat g_\tau(a+\om)|^2da=K(\tau\om)$. This gives the first term of (\ref{qei}).
+
+For $H$ we divide all lengths by $r$. By (A) the rescaled metrics converge on $\frac12<\hat r<2$ to the flat metric with their derivatives. If $c$ is small, the double cone over the segment $|t|<cr$ stays in this region. The squared geodesic distance of two points of the static line is $-s^2$ times a positive smooth even function of $s=t-t'$, so the rescaled $(D\otimes D)H$ is
+\[ \frac{A(s)}{(s-i0)^4}+B(s)\,\log\bigl(-(s-i0)^2\bigr)+C(s), \]
+where $A,B,C$ are bounded with their derivatives up to order $m$, uniformly in $r$. For the defect that was added to $H$ this follows from the energy estimate, because it solves the wave equation up to a bounded source and has vanishing Cauchy data. The fixed length in the logarithm of $H$ contributes $\log r$ times curvature terms, which are $o(\log r)$ after rescaling, and $O(r^{-\delta}\log r)$ under (A$_\delta$). The distributions $(s-i0)^{-4}$ and $\log(-(s-i0)^2)$ contain, up to a constant, only frequencies $\om\geq0$. So after multiplication with $g_\tau(t)g_\tau(t')$ the transform at $a\ge0$ decreases faster than $(1+a)^{-2}$, uniformly, and its integral is $O(1+\log r)$. Undoing the rescaling gives the factor $r^{-4}$.
+\end{proof}
+
+\section{No occupation at negative frequencies}\label{sec:empty}
+\begin{lemma}\label{L2} Assume \textup{(E)}, that $W$ is stationary and of Hadamard type for large $r$, and \textup{(A)} if $\xi=0$, \textup{(A$_\delta$)} if $\xi\ne0$. Then $r^2\mu_{D,r}(B)\to0$ as $r\to\infty$ for $D=e_0,e_1$ and every compact $B\subset(-\infty,0)$. The same holds for each of the fields in Theorem~\textup{\ref{A}}.
+\end{lemma}
+\begin{proof} Let $\mathsf a=Q_{e_0}$ and $\mathsf b=Q_{e_1}+Q_{e_2}+Q_{e_3}$. If $\xi=0$, then (\ref{Tab}) gives $\rho=\frac12(\mathsf a+\mathsf b)+o(r^{-4}\log r)$. By (A), $G(e_0,e_0)=r^{-2}(1-\partial_r(rh))=o(r^{-2})$, so $\rho=o(r^{-2})$ by (\ref{sce}). All four $Q_D$ are bounded below by $-Cr^{-4}(1+\log r)$ by Lemma~\ref{L1}. Hence each of them is $o(r^{-2})$. Since $K(cr\om)\to2$ uniformly on $B$, (\ref{qei}) gives the claim.
+
+Now let $\xi\ne0$ and assume (A$_\delta$). Put $\Phi=\ev{\phi^2}$ and $Y=|\Phi|+r|\partial_r\Phi|$. Since $\ev{\phi(\Box-\xi R)\phi}$ is a local curvature term, (\ref{Tab}) gives
+\begin{align}
+\label{e1}\Box\Phi&=2(\mathsf b-\mathsf a)+2\xi R\,\Phi+O(r^{-4}),\\
+\label{e2}\rho&=(\tfrac12+2\xi)\,\mathsf a+(\tfrac12-2\xi)\,\mathsf b+O(r^{-2-\delta})\,Y+O(r^{-4}),\\
+\label{e3}\ev{T^a{}_a}&=(6\xi-1)(\mathsf b-\mathsf a)+O(r^{-2-\delta})\,Y+O(r^{-4}).
+\end{align}
+All components of $G_{ab}$ are $O(r^{-2-\delta})$, and by (\ref{sce}) so are $\rho$ and $\ev{T^a{}_a}$. If $\xi\neq\frac16$, then (\ref{e3}) bounds $\mathsf b-\mathsf a$ and then (\ref{e2}) bounds $\mathsf a+\mathsf b$. If $\xi=\frac16$, then (\ref{e2}) bounds $\frac56\mathsf a+\frac16\mathsf b$. With the lower bounds of Lemma~\ref{L1} we get in all cases
+\begin{equation}\label{e4} |\mathsf a|,\ |Q_{e_i}|\ \le\ C\,r^{-2-\delta}(1+Y). \end{equation}
+For several fields with equal $\xi$ one adds the equations; if all $|\xi_i|<\frac14$, then all coefficients in (\ref{e2}) are positive and (\ref{e2}) alone, summed over the fields, gives (\ref{e4}) with the sum of the $Y_i$.
+
+It remains to bound $Y$. Equation (\ref{e1}) reads $\partial_r\bigl(r^2(Fh)^{1/2}\partial_r\Phi\bigr)=O(r^{-\delta})(1+Y)$. Let $Z(r)=1+\sup_{[r_1,r]}Y$. Integration from $r_1$ gives
+\[ r|\partial_r\Phi|\le\frac{C_1}r+C\,r^{-\delta}Z(r),\qquad|\Phi|\le C_1+\int_{r_1}^r\Bigl(\frac{C_1}{s^2}+C\,s^{-1-\delta}Z(s)\Bigr)ds\le C_1'+\frac{C\,r_1^{-\delta}}{\delta}Z(r), \]
+where $C$ does not depend on $r_1$. If $r_1$ is large, then $Z\le C''+\frac12Z$, so $Z$ is bounded. By (\ref{e4}), $r^2Q_D\to0$ for $D=e_0,e_1$, and we conclude as before.
+\end{proof}
+
+\paragraph{Partial waves.} Let $Y_{lm}$ be real spherical harmonics and $\psi_{lm}(t,x)=r\int_{S^2}Y_{lm}\,\phi(t,x,\cdot)\,d\Om$. Then
+\begin{equation}\label{wave} (\partial_t^2-\partial_x^2+V_l)\,\psi_{lm}=0,\qquad V_l=\frac{r''}r+F\Bigl(\frac{l(l+1)}{r^2}+\xi R\Bigr),\end{equation}
+and $\psi_{lm}$ is a canonical field on the $(t,x)$ plane. Let $B\subset(-\infty,0)$ be compact. Smearing in $t$ is enough to turn $\psi_{lm}(\cdot,x)$ into a vector: the distribution $\phi(\cdot)\Om$ with values in the Hilbert space solves the wave equation, so its wave front set contains only lightlike covectors, and none that are conormal to $\{x=\text{const}\}$. Take $\chi\in C_c^\infty(\R)$ whose transform $\hat\chi(\om)=\int\chi(t)e^{i\om t}dt$ has no zero on $B$, and define
+\[ \psi_B(x)=\hat\chi(H)^{-1}P_B\int\chi(t)\,\psi_{lm}(t,x)\,\Om\,dt . \]
+This is the part of $\psi_{lm}(0,x)\Om$ with frequencies in $B$. It does not depend on $\chi$ and is a smooth function of $x$ with values in the range of $P_B$, on which $H$ is bounded. By (\ref{wave})
+\begin{equation}\label{ode} \psi_B''=(V_l-H^2)\,\psi_B . \end{equation}
+
+\begin{lemma}\label{L3} Under the assumptions of Lemma~\textup{\ref{L2}}, $P_{(-\infty,0)}\int f\,\psi_{lm}\,\Om\,dt\,dx=0$ for all $l,m$ and all $f\in C_c^\infty$ on the $(t,x)$ region outside the hole.
+\end{lemma}
+\begin{proof} Let $w=\min_B|\om|>0$ and $e(x)=\norm{H\psi_B}^2+\norm{\psi_B'}^2$. By (\ref{ode}) the terms with $H^2$ cancel in $e'$, and
+\[ e'=2V_l\re\ip{\psi_B}{\psi_B'},\qquad|e'|\le\frac{|V_l|}w\,e,\qquad e(x)\le e(x_2)\exp\Bigl(\frac1w\int_x^{x_2}|V_l|\Bigr)\quad(x<x_2). \]
+By (A) $r''=o(1/r)$, so $V_l=O(r^{-2})$ is integrable at $+\infty$; for $\xi\neq0$ one uses $R=O(r^{-2-\delta})$. The Cauchy--Schwarz inequality on the sphere and $\norm{P_B\,\cdot}\le w^{-1}\norm{HP_B\,\cdot}$ give $e(x_2)\le C_{l,B}\,r^2\bigl(\mu_{e_0,r}(B)+\mu_{e_1,r}(B)\bigr)$ at $r=r(x_2)$, which tends to $0$ by Lemma~\ref{L2}. So $e(x)=0$ for all $x$. As $B$ was arbitrary, this is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{star}] By Lemma~\ref{L3} the measure of $W$ in $t-t'$ is supported in $[0,\infty)$ (for a state that is not invariant under rotations, the average over $m$ of the norms is zero, so each norm is), and that of $W^T$ in $(-\infty,0]$. So on $(0,\infty)$ the measure of $W$ is that of $W-W^T=iE$. The rest is the atom at $\om=0$, a two-point function $W_0$ that does not depend on time.
+\end{proof}
+
+\section{The horizon}\label{sec:hor}
+Let $\kappa>0$. For $f\in C_c^\infty$ of $(u,v)$ with support in $|v-v_0|<\eta$, and $\psi=\psi_{lm}$, put
+\begin{equation}\label{Psi} f_L(u,v)=f(u-L,v),\qquad\Psi_L=\iint f_L\,\partial_u\psi\;\Om\,du\,dv,\qquad\tilde f(\om)=\iint f(u,v)\,e^{i\om u}\,du\,dv. \end{equation}
+As $L\to\infty$ the support moves to the horizon sphere $U=0$, $v=v_0$. Let
+\begin{equation}\label{p} p(\om)=\frac1{4\pi}\,\frac{\om}{1-e^{-2\pi\om/\kappa}},\qquad M(s)=\int_{-\infty}^\infty p(\om)\,|\tilde f(\om)|^2\,e^{i\om s}\,d\om. \end{equation}
+Note that $p(\om)>0$ for \emph{all} $\om$; for $\om<0$ it is $\frac1{4\pi}|\om|/(e^{2\pi|\om|/\kappa}-1)$.
+
+\begin{lemma}[Haag, Narnhofer, Stein; Fredenhagen, Haag; Moretti, Pinamonti]\label{L4} Let $W$ be of Hadamard type near the sphere $\{U=0,v=v_0\}$. There is $s_0>0$ such that $W(\Psi_L,\Psi_L^s)\to M(s)$ uniformly for $|s|<s_0$, where $\Psi_L^s$ is the vector $\Psi_L$ translated in time by $s$. If $W$ is stationary, $W(\Psi_L,\Psi_L^s)=\ip{\Psi_L}{e^{iHs}\Psi_L}$.
+\end{lemma}
+\begin{proof} In the coordinates $(U,v)$ equation (\ref{wave}) is $\partial_U\partial_v\psi=q\psi$ with $q=V_l/(4\kappa U)$, and $q$ is smooth up to $U=0$, since $F$ and $r''$ are smooth functions of $z$ that vanish at $z=0$. The set $\Nn=\{|U|<\eps,|v-v_0|<\eta\}$ is causally convex, since $U$ and $v$ do not decrease along future-directed causal curves. In $\Nn$ let $\mathcal R(U,v;U',v')$ be the Riemann function of this equation: it is smooth and symmetric, and $\mathcal R=1$ if $U=U'$ or $v=v'$. Put
+\[ H_2=-\frac1{4\pi}\,\mathcal R\,\log\bigl[-(U-U'-i0)(v-v'-i0)\bigr]. \]
+Its antisymmetric part is the commutator of the canonical field $\psi$ in $\Nn$. Let $W_2$ be the two-point function of $\psi$. It is the integral of $rr'W$ against $Y_{lm}Y_{lm}$ over $S^2\times S^2$, so $\WF(W_2)$ contains only pairs of radial lightlike covectors, with the same time orientations as for $W$. The same is true of $\WF(H_2)$. So $d=W_2-H_2$ has a wave front set in $N_+\times N_-$, and its transpose has one in $N_-\times N_+$. But $d-d^T=0$ in $\Nn\times\Nn$. Hence the wave front set is empty and $d$ is smooth. (This is Radzikowski's argument \cite{Ra}. Below we use only that $d$ is continuous. This also follows directly from a Hadamard form of finite order: the integral of $(4\pi^2)^{-1}(\zeta+r^2\vartheta^2)^{-1}$ over the sphere is $-(4\pi)^{-1}\log\zeta$ plus a continuous function, where $\zeta$ is proportional to $-(U-U')(v-v')$.)
+
+We integrate by parts in $u$ and $u'$ and shift $u\to u+L$, $u'\to u'+L$. With $\lambda=e^{-\kappa L}$ and $U(u)=-e^{-\kappa u}$,
+\[ W(\Psi_L,\Psi^s_L)=\int \partial_u\bar f(u,v)\,\partial_{u'}f(u',v')\;W_2\bigl(\lambda U(u),v;\lambda U(u'+s),v'+s\bigr)\,du\,dv\,du'\,dv'. \]
+The part $d$ converges uniformly to $d(0,v;0,v'+s)$, which does not depend on $u$, so its contribution tends to $0$. In $H_2$ the logarithm is $\log\lambda+\log(-(U(u)-U(u'+s)-i0)(v-v'-s-i0))$, and $\mathcal R=1+O(\lambda)$ because $\mathcal R=1$ at $U=U'=0$. The terms with $\mathcal R-1$ are $O(\lambda\log(1/\lambda))$. The terms $\log\lambda$ and $\log(v-v'-s-i0)$ do not depend on $u$ and drop out. What is left, after integrating by parts again, is $\int\bar f(u,v)f(u',v')\,T(u-u'-s)$ with
+\begin{equation}\label{T}\begin{aligned} T(u-u')&=-\frac1{4\pi}\partial_u\partial_{u'}\log\bigl(e^{-\kappa u'}-e^{-\kappa u}-i0\bigr)\\&=-\frac{\kappa^2}{16\pi}\,\frac1{\sinh^2\bigl(\frac\kappa2(u-u'-i0)\bigr)}=\int_{-\infty}^\infty p(\om)\,e^{-i\om(u-u')}\,d\om. \end{aligned}\end{equation}
+This is $M(s)$. The convergence is uniform for $|s|<s_0$ if the support of $f$ keeps a distance larger than $s_0$ from $|v-v_0|=\eta$.
+\end{proof}
+
+The lemma gives the correlation only for small $s$. This is enough:
+
+\begin{lemma}\label{L5} Let $\mu'$ be a finite positive measure on $\R$ with $\int e^{i\om s}d\mu'(\om)=M(s)$ for $|s|<s_0$. Then $d\mu'=p(\om)|\tilde f(\om)|^2d\om$.
+\end{lemma}
+\begin{proof} The function $|\tilde f|^2$ decreases faster than any power, so $M$ is analytic in the strip $0<\operatorname{Im}s<2\pi/\kappa$ and continuous up to $\operatorname{Im}s=0$. Let $g_+(s)$ and $g_-(s)$ be the parts of $\int e^{i\om s}d\mu'$ over $\om\ge0$ and $\om<0$. They are analytic for $\operatorname{Im}s>0$ and $\operatorname{Im}s<0$, and continuous up to the real line. On $(-s_0,s_0)$ we have $g_-=M-g_+$, and the right-hand side is analytic in the strip. So $g_-$ continues analytically through this interval into the strip. For real $y$, $g_-(iy)=\int_{\om<0}e^{|\om|y}d\mu'(\om)$ is the Laplace integral of a positive measure, and by Landau's theorem it converges up to its first singularity on the real $y$ axis. So it converges for $y<2\pi/\kappa$, $g_-$ is analytic for $\operatorname{Im}s<2\pi/\kappa$, and $g_++g_-=M$ holds in the strip and, by continuity, for all real $s$. The Fourier transform determines $\mu'$.
+\end{proof}
+
+\section{Proof of Theorem \ref{A}}\label{sec:proof}
+Suppose that $\kappa>0$. Take $l=0$ and $f$ with $\tilde f\not\equiv0$, and let $\mu_L$ be the spectral measure of $H$ in the vector $\Psi_L$. Its total mass converges to $M(0)$, and its Fourier transform converges to the continuous function $M$ uniformly near $s=0$. So the measures $\mu_L$ are tight, and a subsequence converges weakly to a finite measure $\mu'$ with $\int e^{i\om s}d\mu'=M(s)$ for $|s|<s_0$. By Lemma~\ref{L5}, $d\mu'=p|\tilde f|^2d\om$. (So every subsequence has the same limit, and the whole family converges.) Since $\tilde f$ is a non-zero analytic function and $p>0$, we get $\mu'((-\infty,0))>0$.
+
+On the other hand $\Psi_L$ is $\psi_{00}\,\Om$ smeared with a test function outside the hole, so $\mu_L((-\infty,0))=0$ by Lemma~\ref{L3}. The half line is open, so $\mu'((-\infty,0))\le\liminf\mu_L((-\infty,0))=0$. This is a contradiction. Hence $\kappa=0$. For several fields apply the argument to one of them. \qed
+
+\begin{remark} For $\kappa=0$ there is no contradiction, as it must be. For example, if $a''(0)\ne0$, then $U$ behaves like $-1/u$ and the limit is $-\frac1{4\pi}(u-u'-i0)^{-2}=\frac1{4\pi}\int_0^\infty\om\,e^{-i\om(u-u')}d\om$, which has no negative frequencies. Static classical fields and random constants sit at $\om=0$ and play no role in the proof.
+\end{remark}
+
+\section{The density bound}\label{sec:density}
+\paragraph{Why the flux is not enough.} At a fixed frequency let $X_\up$ be the amplitude that leaves the horizon and $X_\inn$ the amplitude that comes in from infinity. The amplitude that goes out at infinity is $X_\out=\mathsf tX_\up+\mathsf rX_\inn$ with $|\mathsf t|^2+|\mathsf r|^2=1$ and $G=|\mathsf t|^2$. For a stationary state the occupations and correlations of $X_\up$ and $X_\inn$ at a negative frequency form a positive $2\times2$ matrix, and the horizon fixes only one of its entries, that of $X_\up$. If $X_\inn=-(\mathsf t/\mathsf r)X_\up$, then nothing goes out. If the two are not correlated and equally occupied, the net flux is zero (Hartle--Hawking state). So an argument that uses the outgoing radiation alone, or the flux alone, cannot work. The density contains $|X_\inn|^2+|X_\out|^2$, and
+\begin{equation}\label{min} |X_\inn|^2+|X_\out|^2\ \ge\ \frac{G}{2-G}\,|X_\up|^2,\qquad\text{with equality for}\quad X_\inn=-\frac{\bar{\mathsf r}\,\mathsf t}{1+|\mathsf r|^2}X_\up . \end{equation}
+This is the origin of the factor in Theorem~\ref{B}.
+
+\begin{proof}[Proof of \textup{(\ref{Bb})}] Let $B\subset(-\infty,0)$ be compact. The potential $V_l$ is integrable at both ends. So by (\ref{ode})
+\[ \psi_B(x)=\begin{cases}e^{-iHx}A_\up+e^{iHx}A_\dn+o(1)&(x\to-\infty),\\e^{-iHx}A_\out+e^{iHx}A_\inn+o(1)&(x\to+\infty)\end{cases} \]
+with vectors $A_\up,\dots$ in the range of $P_B$, and the same with one derivative.
+
+\emph{The horizon fixes $A_\up$.} From (\ref{Psi}), $P_B\Psi_L=iH\tilde f(H)e^{iHL}A_\up+o(1)$ as $L\to\infty$, since $\partial_u$ annihilates the functions of $v$. By Lemmas~\ref{L4} and \ref{L5} the spectral measures of $\Psi_L$ converge weakly to $p|\tilde f|^2d\om$. As $f$ is arbitrary,
+\begin{equation}\label{Nup} \om^2\,d\ip{A_\up}{P_\om A_\up}=p(\om)\,d\om\qquad(\om<0). \end{equation}
+
+\emph{From the horizon to infinity.} For real $V_l$ and $\om\ne0$ the coefficients of a solution are related by $A_\out=\alpha A_\up+\beta A_\dn$, $A_\inn=\bar\beta A_\up+\bar\alpha A_\dn$ with $|\alpha|^2-|\beta|^2=1$, $|\alpha|^2=1/G_l(\om)$; here $\alpha$, $\beta$ are functions of $H$. So $|A_\out|^2+|A_\inn|^2$ is the quadratic form with diagonal entries $\sigma=|\alpha|^2+|\beta|^2=2/G_l-1$ and off-diagonal entry $2\bar\alpha\beta$. For given $A_\up$ its minimum over $A_\dn$ is
+\[ \Bigl(\sigma-\frac{4|\alpha\beta|^2}\sigma\Bigr)|A_\up|^2=\frac1\sigma|A_\up|^2=\frac{G_l}{2-G_l}|A_\up|^2 . \]
+The same inequality holds for the positive matrix-valued spectral measure of the pair $(A_\up,A_\dn)$.
+
+\emph{The density.} By Lemma~\ref{L1}, and since $K(cr\om)\to2$ on $B$, $\rho=\frac12\sum_DQ_D+o(r^{-2})\ge(1-o(1))(\mu_{e_0,r}(B)+\mu_{e_1,r}(B))-o(r^{-2})$. We expand on the sphere and keep $l\le l_0$; terms that come from differentiating $1/r$ are of lower order. So
+\begin{align*} \liminf_{r\to\infty}4\pi r^2\rho&\ge\lim_{x\to\infty}\sum_{l\le l_0}\sum_m\bigl(\norm{H\psi_B}^2+\norm{\psi'_B}^2\bigr)\\&=\sum_{l\le l_0}\sum_m\int_B2\om^2\,d\bigl(\ip{A_\out}{P_\om A_\out}+\ip{A_\inn}{P_\om A_\inn}\bigr)\ge\sum_{l\le l_0}(2l+1)\int_B2\,p(\om)\,\frac{G_l}{2-G_l}\,d\om . \end{align*}
+Let $B$ increase to $(-\infty,0)$ and then $l_0\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(\ref{Be})}] Let $\om>0$ and write the solution that equals $e^{i\om x}$ at $x\to-\infty$ as $\psi=ae^{i\om x}+be^{-i\om x}$ with $\psi'=i\om(ae^{i\om x}-be^{-i\om x})$. Then $b'=-\frac{V_l}{2i\om}(b+ae^{2i\om x})$, so $|b|'\le\frac{|V_l|}{2\om}|a|$, and $|a|^2=1+|b|^2$. Hence $\arsinh|\beta|\le I_l/2\om$ and $\sigma=1+2|\beta|^2=\cosh(2\arsinh|\beta|)\le\cosh(I_l/\om)$. This is the bound of Boonserm and Visser \cite{BV}.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(\ref{Bz})}] We may assume that the left-hand side is finite. The distribution $\phi(\cdot)\Om$ with values in the Hilbert space has, for large $r$, only covectors of one time orientation in its wave front set, by the Hadamard property. Since $P_{(-\infty,0)}$ is bounded and commutes with the translations, $P_{(-\infty,0)}\phi(\cdot)\Om$ has in addition only covectors of the other time orientation. So none remain: it is a \emph{smooth} function for large $r$. The same holds for the projection to $H=0$. So near infinity
+\[ W=W_\vac+S+S^T+W_0,\qquad S(y,y')=\ip{P_{(-\infty,0)}\phi(y)\Om}{P_{(-\infty,0)}\phi(y')\Om}, \]
+with smooth $S$ and $W_0$. The static vacuum $W_\vac$ is invariant under time reflection combined with the exchange of the arguments, and so is the parametrix. So $\ev{T(e_0,e_1)}$ vanishes for $W_\vac$, and for $W_0$ it vanishes because nothing depends on time. The rest gives, with the expansion as above,
+\begin{align*} 4\pi r^2F\,\ev{T(e_0,e_1)}&=\sum_{l,m}2\re\ip{iHP\psi_{lm}}{P\psi_{lm}'}\qquad(P=P_{(-\infty,0)})\\&=-\sum_{l,m}\int_{-\infty}^02\om^2\,d\bigl(\ip{A_\out}{P_\om A_\out}-\ip{A_\inn}{P_\om A_\inn}\bigr). \end{align*}
+The sum converges absolutely, since by the proof of (\ref{Bb}) the same sum with $+$ is bounded by the left-hand side of (\ref{Bz}). If there is no flux, we may add $q$ times this sum to the lower bound for the density. Instead of $|X_\out|^2+|X_\inn|^2$ we then minimise $(1+q)|X_\out|^2+(1-q)|X_\inn|^2$ for given $X_\up$. With $c_\pm=1\pm q$ the minimum is $c_+c_-G/(c_-+c_+(1-G))=(1-q^2)G/(2-(1+q)G)$ times $|X_\up|^2$.
+\end{proof}
+
+For small $q>0$ the right-hand side of (\ref{Bz}) is larger than that of (\ref{Bb}), because the derivative of the factor at $q=0$ is $G^2/(2-G)^2$. In a static solution of (\ref{sce}) in which $\Tcl$ carries no flux, $\ev{T_{tr}}=0$, so there (\ref{Bz}) is the relevant bound.
+
+\paragraph{Schwarzschild metric.} Here $\kappa=1/4M$, and for the scalar field $I_l=(2l(l+1)+1)/4M$. The table gives the right-hand sides of the bounds in units of $\hbar c^5/(G^2M^2)$; multiplied by $c$ they are luminosities. The transmission probabilities were computed with power series in floating-point arithmetic, for $l\le4$ (scalar field) and $l\le5$ (electromagnetic field); the largest $l$ contributes less than $10^{-10}$. These numbers are not certified. The luminosity for photons agrees with Page's value \cite{Pa}, 17\,\% of $2\cdot10^{-4}$.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l|cc|cc}
+&\multicolumn{2}{c|}{massless scalar, $\xi=0$}&\multicolumn{2}{c}{electromagnetic}\\
+&$4\pi r^2\rho$&ratio&$4\pi r^2\rho$&ratio\\\hline
+Hawking's radiation (Unruh state)&$7.439\cdot10^{-5}$&$1$&$3.364\cdot10^{-5}$&$1$\\
+any regular stationary state, (\ref{Bb})&$5.266\cdot10^{-5}$&$0.708$&$2.276\cdot10^{-5}$&$0.677$\\
+the same without net flux, (\ref{Bz})&$5.670\cdot10^{-5}$&$0.762$&$2.409\cdot10^{-5}$&$0.716$\\
+explicit bound (\ref{Be})&$3.396\cdot10^{-5}$&$0.457$&&
+\end{tabular}\end{center}
+The best values of $q$ are $0.300$ and $0.265$. One can also avoid numerical integration: with $l=0$ only, $1/(e^t-1)\ge e^{-t}$, $1/\cosh z\ge2e^{-z}-2e^{-3z}$ and $\int_0^\infty ye^{-ay-b/y}dy=2(b/a)K_2(2\sqrt{ab})$ the bound (\ref{Be}) gives $4\pi r^2\rho\ge3.1\cdot10^{-5}/M^2$.
+
+We expect that the factor $G_l/(2-G_l)$ in (\ref{Bb}) is the best possible for states with a net flux. The correlations that attain (\ref{min}) must depend on $\om$ in such a way that the state stays regular at the horizon, and we have not written this out.
+
+\section{States that are not stationary}\label{sec:C}
+\begin{proof}[Proof of Theorem \ref{C}] Suppose $\kappa>0$. Let $W_s(y,y')=W(\alpha_sy,\alpha_sy')$ for $s\ge0$, and write $\phi_s(f)\Om$ for the vectors that belong to $W_s$. For $\xi=0$ and a unit timelike vector $n$, completed to an orthonormal frame $e_0=n,e_1,e_2,e_3$, the classical expression is $T(n,n)=\frac12\sum_a(e_a\phi)^2$.
+
+\emph{(a) Uniform bounds.} Let $\gamma$ be a timelike curve in the region where (\ref{sce}) holds, with a smooth frame along it, $n=\dot\gamma$, and let $g$ be a cut-off function on $\gamma$. For $D=e_a$ and real $b$ let $S^s_b=\norm{\phi_s(g\,e^{ib\,\cdot}D)\Om}^2\ge0$ belong to the field $D\phi$ smeared along $\gamma$ with $g(t)e^{ibt}$. As in Lemma~\ref{L1}
+\[ \int g^2\,[(D\otimes D)(W_s-H)]\,dt=\frac1\pi\int_0^\infty(S_b^s-H_b)\,db, \]
+where $H_b$ does not depend on $s$, because the parametrix is invariant under isometries, and is integrable. By (\ref{sce}) and since the metric and $\Tcl$ are static, $\ev{T(n,n)}$ in the state $W_s$ does not depend on $s$. We add over the frame:
+\begin{equation}\label{unif} \sum_D\int_0^\infty S^s_b\,db\ \le\ 2\pi\int g^2\,\ev{T(n,n)}\,dt+C(\gamma,g)\quad\text{for all }s\ge0 . \end{equation}
+For the static line at a large radius $r$ and $g=g_\tau$, $\tau=cr$, the right-hand side is $o(r^{-2})$ as in Lemma~\ref{L2}.
+
+\emph{(b) A stationary state.} Let $f=gk$ on $\gamma$, $k\in C_c^\infty$, and split $k=k_++k_-$ into frequencies $b\ge0$ and $b<0$. By (\ref{unif}) and the Cauchy--Schwarz inequality
+\begin{equation}\label{kp} \norm{\phi_s(gk_+D)\Om}\le C\,\norm{k}_{L^2}\quad\text{uniformly in }s. \end{equation}
+The complex conjugate of $gk_-$ has frequencies $b>0$, so its vector satisfies the same bound, and $\norm{\phi_s(gk_-D)\Om}^2$ differs from the square of the norm of this vector by a commutator, a number that does not depend on $s$. So the vectors $\phi_s(f\partial\phi)\Om$, for derivatives of $\phi$ smeared with a test function, are bounded uniformly in $s$ by a continuous seminorm of $f$. Let $\hat W$ be the mean of $W_s$ over $s\to\infty$ on derivatives of $\phi$, taken with a translation invariant mean on bounded functions. It is positive, stationary and continuous in the time translation, it solves the wave equation, and it has the same commutator.
+
+\emph{(c) No negative frequencies.} $S^s_b$ is Lipschitz in $b$ uniformly in $s$, so the mean commutes with integrals over compact ranges of $b$, and (\ref{unif}) holds for $\hat W$. So the conclusion of Lemma~\ref{L2} holds for $\hat W$. Lemma~\ref{L3} applies to the field $\partial_t\psi_{lm}$, with $\psi_B=(iH)^{-1}P_B\partial_t\psi_{lm}\Om$. Hence $P_{(-\infty,0)}$ annihilates $\partial_t\phi_{lm}\Om$, where $\phi_{lm}=\psi_{lm}/r$, and then also $\partial_x\phi_{lm}\Om$, since $iHP_B\partial_x\phi_{lm}\Om=\partial_xP_B\partial_t\phi_{lm}\Om=0$.
+
+\emph{(d) The horizon, uniformly in $s$.} Let $\Psi'_L=\iint f_L\,r\,\partial_u\phi_{lm}\,\Om\,du\,dv$. At $s=0$ it differs from $\Psi_L$ in (\ref{Psi}) by $\iint f_L(\partial_ur)\phi_{lm}\Om$, where $\partial_ur=O(e^{-\kappa L})$ and the vector $\iint f_L\phi_{lm}\Om$ has a norm that is $O(L)$. So by Lemma~\ref{L4}, $W(\Psi_L',\Psi_L'^{\,s'})\to M(s')$ for $|s'|<s_0$. In the coordinates $(U,v)$, $\Psi'_L$ is $r\,\partial_U\phi_{lm}$ smeared with a bounded function whose support has the width $O(e^{-\kappa L})$ in $U$. Cover a neighbourhood of the sphere by a smooth family of timelike curves that cross the horizon. On each curve the test function is $gk$ with $\norm{k}^2_{L^2}=O(e^{-\kappa L})$; the coefficients of $\partial_U$ in the frame are smooth and are absorbed in $k$. We split $k=k_++k_-$ and integrate over the curves, $\Psi'_L=\Psi_++\Psi_-$. By (\ref{kp}) the norm of $\Psi_+$ in the state $W_s$, and that of the vector with the complex conjugate test function of $\Psi_-$, are $O(e^{-\kappa L/2})$ uniformly in $s$. Therefore $\norm{\Psi_-}^2$ in the state $W_s$ is a number independent of $s$, plus $O(e^{-\kappa L})$; it is bounded for $s=0$, hence for all $s$. The same applies to the translated vector, which has the same form for $|s'|<s_0$. It follows that
+\[ W_s(\Psi'_L,\Psi_L'^{\,s'})=m_L(s')+O(e^{-\kappa L/2})\quad\text{uniformly in }s\ge0, \]
+where $m_L(s')$ comes from the commutator and does not depend on $s$. For $s=0$ we see that $m_L(s')\to M(s')$. So $\hat W(\Psi'_L,\Psi_L'^{\,s'})\to M(s')$, for every choice of the mean. By (c) the vector $\Psi_L'$ has no negative frequencies in $\hat W$. This contradicts Lemma~\ref{L5}, as in Section~\ref{sec:proof}.
+\end{proof}
+
+\section{Holes of any shape}\label{sec:nosym}
+Let $\Sigma$ be a connected three-dimensional manifold and $D=\R_t\times\Sigma$ with the static metric $g=-N^2dt^2+\gamma$, $N>0$ and $\gamma$ smooth, globally hyperbolic. In Theorem~\ref{N} the hypotheses are the following.
+
+\smallskip\noindent\textbf{(A$'_\delta$)} $\Sigma$ has an end that is diffeomorphic to $\{x\in\R^3:|x|>R_1\}$, and there $|\partial^\beta(N-1)|+|\partial^\beta(\gamma_{ij}-\delta_{ij})|\le C|x|^{-\delta-|\beta|}$ for $|\beta|\le k_0$ and some $\delta\in(0,1)$. In this end (\ref{sce}) holds, with $\Tcl=O(|x|^{-2-\delta})$.\\
+\textbf{(H$'$)} $D$ extends smoothly a little across a smooth null hypersurface $\mathcal H$ in its future boundary. The field $k=\partial_t$ extends smoothly, on $\mathcal H$ it is null, not zero and tangent to $\mathcal H$, and $\nabla_kk=\kappa k$ there with a constant $\kappa$. (Then $\kappa\ge0$, because $k$ is timelike in $D$.)\\
+\textbf{(S$'$)} As (S) with $\xi=0$, with the Hadamard property in the end and in a neighbourhood of one point $q\in\mathcal H$.
+
+\smallskip Other bodies may be present, on which $g$ need not satisfy (\ref{sce}), as long as $\Box\phi=0$ holds on $D$. If there are several holes, the theorem applies to each horizon at which the state is regular.
+
+\begin{proof}[Proof of Theorem \ref{N}] Suppose $\kappa>0$. Let $B\subset(-\infty,0)$ be compact and $w=\min_B|\om|$.
+
+\emph{Step 1: the end.} Lemma~\ref{L1} holds on the static line through every point $x$ of the end, with $r=|x|$ and constants that do not depend on $x$: only the rescaled metrics near the point enter, and the squared distance on a static line is an even function of $s$ because a static metric is invariant under time reflection. Since $G(e_0,e_0)$ is half the scalar curvature of $\gamma$, $\rho=O(|x|^{-2-\delta})$, and as in Lemma~\ref{L2} $\mu_{e_0,x}(B)\le C|x|^{-2-\delta}$. The part $P_B\phi(x)\Om$ of $\phi(0,x)\Om$ with frequencies in $B$, defined as in Section~\ref{sec:empty}, is a smooth function on $\Sigma$, and
+\begin{equation}\label{dec} \norm{P_B\phi(x)\Om}^2\le C\,w^{-2}\,|x|^{-2-\delta}\qquad\text{in the end}. \end{equation}
+
+\emph{Step 2: Rellich's theorem.} Let $\hat g=N^{-2}\gamma$ be the optical metric and $f=N\,P_B\phi\,\Om$. By the conformal covariance of $\Box-\frac16R$ the wave equation is
+\begin{equation}\label{opt} \bigl(-\tfrac12\Delta_{\hat g}+\mathcal V\bigr)f=\tfrac12H^2f,\qquad\mathcal V=\tfrac1{12}\bigl(R_{\hat g}-N^2R_g\bigr). \end{equation}
+The Hilbert space is separable. We write the range of $P_B$ as a direct integral over the spectrum of $H$ with a measure $\varrho$ on $B$. For almost all $\om$ the component $f_\om\in L^2_{\mathrm{loc}}$ solves (\ref{opt}) with $\om^2$ in place of $H^2$ in the sense of distributions, and by (\ref{dec})
+\[ \int d\varrho(\om)\sum_{\nu}2^{-\nu}\int_{2^\nu<|x|<2^{\nu+1}}|f_\om|^2\,dx\ \le\ C\sum_\nu2^{-\nu}\,2^{3\nu}\,2^{-(2+\delta)\nu}<\infty . \]
+So for almost all $\om$ the terms of the sum tend to $0$ as $\nu\to\infty$: $f_\om$ belongs, near infinity, to the space $B_0^*$ of Agmon and H\"ormander. By the theorem of Kenichi Ito and Erik Skibsted \cite[Theorem 1.4]{IS}, $f_\om=0$ in the end. (The values of $f_\om$ lie in a separable Hilbert space; the theorem is applied to each of the countably many components.) We check their conditions for $M=\{|x|>R_2\}$, $R_2>R_1$, with the metric $\hat g$. As radius function we take $|x|$ for $|x|\ge R_3$, continued as a smooth function that is constant near the inner boundary, up to a constant factor. Its gradient field is complete in the future direction, and $|d|x||$ is bounded below for large $|x|$ (Condition 1.1). With $r=|x|$, $\nabla^2$, $\Delta$ and $\nabla^r$ (the derivative along the gradient of $r$) taken with $\hat g$, one has $r\nabla^2r=\hat g-dr\otimes dr+O(r^{-\delta})$, $|dr|^2=1+O(r^{-\delta})$, $\nabla^r|dr|^2=O(r^{-1-\delta})$, $\Delta r=2/r+O(r^{-1-\delta})$, and the angular derivative of $\Delta r$ is $O(r^{-2-\delta})$. This is Condition 1.2 with $\sigma=1$ and $\tau=\delta$. The potential $\mathcal V$ and the effective potential $\mathcal V+\frac18|dr|^{-2}\bigl((\Delta r)^2+2\nabla^r\Delta r\bigr)$ are bounded and $O(r^{-2-\delta})$, so Condition 1.3 holds and the critical energy is $0<\frac12\om^2$. The solutions are smooth, and the regions $R<r<R'$ are relatively compact for large $R$, so there is no condition of regularity. Finally (\ref{opt}) is elliptic with smooth coefficients and $\Sigma$ is connected, so $f_\om=0$ on $\Sigma$ by unique continuation \cite{Aro}. As $B$ was arbitrary, $P_{(-\infty,0)}\phi(x)\Om=0$ for all $x\in\Sigma$.
+
+\emph{Step 3: the horizon.} Near $q$ there are coordinates $(v,z,y^1,y^2)$ with $k=\partial_v$ and
+\[ g=2\,dv\,\bigl(dz-z\,\alpha\,dv-z\,\beta_A\,dy^A\bigr)+\gamma_{AB}\,dy^Ady^B, \]
+where $\alpha,\beta_A,\gamma_{AB}$ are smooth functions of $(z,y)$, $z>0$ in $D$, $z=0$ on $\mathcal H$, and $\alpha(0,y)=\kappa$ (Gaussian null coordinates, see \cite{FRW}). With $U=-ze^{-\kappa v}$ the metric is $-2e^{\kappa v}dU\,dv+2z(\kappa-\alpha)dv^2-2z\beta_Ady^Adv+\gamma_{AB}dy^Ady^B$, and the time translation is $(U,v,y)\mapsto(e^{-\kappa s}U,v+s,y)$. Let $dS=\sqrt{\det\gamma(0,y)}\,d^2y$, let $f\in C_c^\infty$ have support in $U<0$ with $(v,y)$ near the values at $q$, and let $\lambda=e^{-\kappa L}$,
+\[ \Psi_L=\int f(U/\lambda,v,y)\,\partial_U\phi\,\Om\,dU\,dv\,dS=-\int\partial_Uf(U,v,y)\;\phi(\lambda U,v,y)\,\Om\,dU\,dv\,dS . \]
+We claim that Lemma~\ref{L4} holds with $|\tilde f(\om)|^2$ replaced by $\int|\tilde f(\om,y)|^2dS$, where $\tilde f(\om,y)=\iint f(-e^{-\kappa u},v,y)e^{i\om u}du\,dv$. Near $q$, $W=\frac1{4\pi^2}\bigl(\Delta^{1/2}/\sigma+\varpi\log\sigma\bigr)$ plus a continuous function, with the squared geodesic distance $\sigma$ (with the usual $i0$), the van Vleck determinant $\Delta$ and a smooth $\varpi$. A term in the two-point function that converges for $\lambda\to0$, locally integrably, to a function that does not depend on $U$ gives no contribution, since $\int\partial_U\bar f\,dU=0$. So the terms with $\varpi$ and the continuous rest drop out, because the limit of $\sigma$ for $\lambda\to0$ is its value at $U=U'=0$. For the first term we need the behaviour of $\sigma$ near this limit.
+
+The hypersurface $\mathcal H$ is totally geodesic, because $k$ is a Killing field normal to it. So for $U=U'=0$, $\sigma=d(y,y')^2$ with the distance $d$ of $\gamma(0,\cdot)$, for all $v,v'$. The affine parameter on the generators is $V=\kappa^{-1}e^{\kappa v}$, and the derivatives of $\sigma$ at $U=U'=0$, $y=y'$ are
+\begin{equation}\label{hess}\begin{gathered} \partial_U\sigma=-2(V-V'),\qquad\partial_{U'}\sigma=2(V-V'),\\ \partial_U\partial_{v'}\sigma=2e^{\kappa v'},\qquad\partial_v\partial_{U'}\sigma=2e^{\kappa v},\qquad\partial_A\partial_{B'}\sigma=-2\gamma_{AB}, \end{gathered}\end{equation}
+while $\partial_v\partial_{v'}\sigma=\partial_v\partial_{A'}\sigma=\partial_A\partial_{v'}\sigma=0$. So $\det(-\frac12\partial_a\partial_{b'}\sigma)=-e^{\kappa(v+v')}\det\gamma$, which is $-|\det g|^{1/2}|\det g'|^{1/2}$: hence $\Delta=1$ there. For small $\lambda$, $\sigma$ as a function of $y'$ has a non-degenerate minimum near $y$, with the value $\zeta$, and by the Morse lemma with parameters $\sigma=\zeta+|\eta|^2$ in suitable coordinates $\eta$. The value $\zeta$ is a smooth function of $(\lambda U,\lambda U',v,v',y)$. It vanishes for $v=v'$, since the surfaces $v=\text{const}$ are null and the curves on which only $z$ changes are their generators. It also vanishes for $U=U'=0$. With (\ref{hess})
+\[ \zeta=-2\lambda\,(v-v')\bigl[(U-U')\,b_0+\lambda\,c\bigr],\qquad b_0=\frac{V-V'}{v-v'}>0,\quad c\ \text{smooth}. \]
+The integral of $\frac1{4\pi^2}\Delta^{1/2}/\sigma$ over $y'$ against a smooth function $\chi(y')$ is $-\frac1{4\pi}\chi(y)\log\zeta$, plus terms that converge to functions without $U$ and $U'$, plus $O(\zeta\log\zeta)$. In $\log\zeta$ the terms $\log\lambda$, $\log(v-v'-i0)$ and $\log b_0$ do not depend on $U$, and what remains converges to $\log(U-U'-i0)$. This proves the claim, with the same limit kernel (\ref{T}).
+
+\emph{Conclusion.} The vector $\Psi_L$ is $\phi\,\Om$ smeared with a test function in $D$. By Step 2 it has no negative frequencies. Lemma~\ref{L5}, with $\int|\tilde f(\om,y)|^2dS$ in place of $|\tilde f|^2$, gives a contradiction as in Section~\ref{sec:proof}.
+\end{proof}
+
+\section{Other free fields}\label{sec:fields}
+In this section we prove Theorem~\ref{D}. In each case the metric is as in Section~\ref{sec:set}, the state is stationary and of Hadamard type in the sense of (S) (for fields with several components see \cite{SV}), and (\ref{sce}) holds for large $r$ with the stress tensor of the field.
+
+\subsection{Electromagnetic field}
+We use only the two-point function of the field strength $F_{ab}$. The energy density is half the sum of six squares, the components of $E$ and $B$ in the static frame. Lemma~\ref{L1} holds for them with the parametrix that is obtained by differentiation from that of the vector potential; its singularity is again at most $(s-i0)^{-4}$. (Quantum inequalities for this field: Fewster and Pfenning \cite{FP}.) So under (A) the measures of all six components on compact sets of negative frequencies are $o(r^{-2})$.
+
+For $l\ge1$ let $\psi=r^2E_{r,lm}/\sqrt{l(l+1)}$. We check that $\psi$ is a canonical field. Let $\lambda=l(l+1)$, and let $A_t$, $A_x$ be the coefficients of $Y_{lm}$ in the potential of electric parity, in the gauge without angular part. With $E_r=(\partial_tA_x-\partial_xA_t)/F$ (up to a sign) and $\chi=r^2E_r$ the Lagrangian is
+\[ \frac{r^2F}{2}E_r^2+\frac\lambda2(A_t^2-A_x^2)=\chi(\partial_tA_x-\partial_xA_t)-\frac{F\chi^2}{2r^2}+\frac\lambda2(A_t^2-A_x^2), \]
+where on the right $\chi$ is treated as independent. The equations of $A_t$ and $A_x$ are $A_t=-\chi'/\lambda$ and $A_x=-\partial_t\chi/\lambda$. Inserting them we get $\frac12\bigl[(\partial_t\psi)^2-\psi'^2-\lambda F\psi^2/r^2\bigr]$ with $\psi=\chi/\sqrt\lambda$. The magnetic parity is the same with $B_r$ by duality. So $\psi$ satisfies (\ref{wave}) with $V_l=l(l+1)F/r^2$. Up to signs, $\psi'$ and $\partial_t\psi$ are $rF^{1/2}$ times the amplitudes of the tangential components of $E$ and $B$, or of $B$ and $E$. So $\norm{H\psi_B}^2+\norm{\psi_B'}^2\to0$ at infinity, and Lemma~\ref{L3} follows. $E_r$ and $B_r$ do not change under boosts in the $(t,x)$ plane, so $\psi$ is regular across the horizon and Lemma~\ref{L4} holds for it. The proof in Section~\ref{sec:proof} applies. For the bounds one adds the two parities: $\sum\bigl(\norm{H\psi_B}^2+\norm{\psi_B'}^2\bigr)$ is $4\pi r^2F$ times the measure of the four tangential components, each of which enters $\rho$ with the factor $\frac12K\to1$. The electric field of a charged hole is part of the one-point function at $\om=0$, or of $\Tcl$.
+
+\subsection{Massless Dirac field}
+\emph{Energy.} On the static line at $r$, in the static frame, let $\mathsf S(t,t')=\sum_A\ev{\psi_A^+(t)\psi_A(t')}=\int e^{i\om(t-t')}d\nu_r(\om)$ and $\mathsf S^c(t,t')=\sum_A\ev{\psi_A(t')\psi_A^+(t)}=\int e^{i\om(t-t')}d\nu^c_r(\om)$, with positive measures. The sum $\mathsf S+\mathsf S^c$ is the anticommutator, which does not depend on the state. In the vacuum $\nu$ is supported in $\om\le0$; occupation means $\nu$ on $\om>0$. The connection along $e_0$ is $\frac12a_i\alpha^i$ with the acceleration $a$; it is hermitian and drops out of $T(e_0,e_0)=\frac i2(\psi^+\partial_0\psi-(\partial_0\psi^+)\psi)$. With $\frac1{2\pi}\int b\,|\hat g_\tau(b-\om)|^2db=\om$,
+\[ \rho=\frac1{2\pi}\int_{-\infty}^\infty db\;b\iint g_\tau(t)g_\tau(t')\,(\mathsf S-\mathsf H)(t,t')\,e^{-ib(t-t')}dt\,dt'+\text{(local curvature terms)}, \]
+up to the factor $F^{-1/2}\to1$. For $b>0$ we keep $\mathsf S-\mathsf H$. For $b<0$ we write it as $-(\mathsf S^c-\mathsf H^c)$, where $\mathsf H^c$ is the anticommutator minus $\mathsf H$. The singularity of $\mathsf H$ contains only frequencies $\om\le0$ and that of $\mathsf H^c$ only $\om\ge0$. So with $\tau=cr$ both contributions are $O(r^{-4}(1+\log r))$, as in Lemma~\ref{L1}, and
+\[ \rho\ge\frac1{2\pi}\int_0^\infty db\,b\int d\nu_r(\om)\,|\hat g_\tau(b-\om)|^2+\frac1{2\pi}\int_{-\infty}^0db\,|b|\int d\nu_r^c(\om)\,|\hat g_\tau(b-\om)|^2-C\,r^{-4}(1+\log r). \]
+Both integrals are positive. For $\om$ in a compact set $B\subset(0,\infty)$ the kernel of the first one tends to $\om$. Since $\rho=o(r^{-2})$, we get $r^2\nu_r(B)\to0$. (An absolute quantum inequality for the Dirac field was proved by Smith \cite{Sm}.)
+
+\emph{Inwards.} We average the state over $SU(2)$. After separation, $\psi=r^{-1}F^{-1/4}(\mathsf G,\mathsf K)$ with
+\[ \mathsf G'+w\mathsf G=H\mathsf K,\qquad\mathsf K'-w\mathsf K=-H\mathsf G,\qquad w=\frac{jF^{1/2}}r,\quad j=\pm1,\pm2,\dots, \]
+so $\mathsf G''=(w^2-w'-H^2)\mathsf G$. The function $w$ is not integrable at infinity, but $w^2-w'=O(r^{-2})$ is. For $P_B$ of the fields, $\norm{H\mathsf G}^2+\norm{\mathsf G'}^2\le C_B(\norm{\mathsf G}^2+\norm{\mathsf K}^2)\to0$. The estimate of Lemma~\ref{L3} gives $P_B\mathsf G=0$ everywhere, and then $P_B\mathsf K=0$.
+
+\emph{Horizon.} The combination $\mathsf G\pm i\mathsf K$ that depends on $u$ alone where $w=0$ is a canonical chiral field in two dimensions. Multiplied by $(dU/du)^{-1/2}$ it is the component of $\psi$ in a frame that is regular at the horizon, up to a smooth factor. Its coupling to the other component is $jF^{1/2}e^{\kappa u/2}/r$ up to constants, which is smooth. As in Lemma~\ref{L4} its two-point function $\ev{\,\cdot^+\,\cdot\,}$ near the horizon is $(2\pi i)^{-1}(U-U'-i0)^{-1}$ plus terms with at most a logarithm, and after the weights are included the limit is
+\[ \frac{\kappa}{4\pi i\,\sinh\bigl(\frac\kappa2(u-u'-i0)\bigr)}=\int_{-\infty}^\infty\frac1{2\pi}\,\frac{e^{i\om(u-u')}}{1+e^{2\pi\om/\kappa}}\,d\om . \]
+The density is positive for $\om>0$. On this side we have just shown that there is no occupation. Lemma~\ref{L5} holds with the obvious changes, because $(1+e^{2\pi\om/\kappa})^{-1}$ decreases like $e^{-2\pi\om/\kappa}$ for $\om\to+\infty$, and we get a contradiction as in Section~\ref{sec:proof}.
+
+\subsection{Massive scalar field, minimal coupling}
+Let $(\Box-m^2)\phi=0$ with $m>0$, and assume (A$_\delta$). Modes with $|\om|<m$ cannot reach infinity and may be occupied; a cloud of particles bound to the hole is not excluded by its density at infinity. But the horizon populates all frequencies, also those with $|\om|>m$, and these have to be empty.
+
+\emph{Energy inequality.} We use the sampling time $\tau=r^\eps$ with a small $\eps>0$, and the parametrix $\hat H$ of finite order that is built from the massive vacuum function of flat space, $w_m(\sigma)$, as a function of the squared geodesic distance $\sigma$ (DeWitt--Schwinger form). It differs from the parametrix in (E) by local terms, which add to $\ev{T_{ab}}$ a constant times $g_{ab}$, a constant times $G_{ab}$, and $O(r^{-4-\delta})$. The curvature at the radius $r$ is $O(r^{-2-\delta})$, and the acceleration of the static line, $O(r^{-1-\delta})$, enters only through its square, because the flat expression is invariant under reflection. So on the line $(D\otimes D)\hat H$ is the flat expression plus terms with singularities of positive frequency and smooth terms, whose coefficients are $O(r^{-2-\delta+j\eps})$ with a fixed number $j$. Here it is used that $w_m$ on timelike distances $|s|\le2\tau$ grows with its derivatives at most like a power of $\tau$. The flat expression contains only frequencies $\om\ge m$, and its contribution at $a\ge0$ is $O((m\tau)^{-n})$ for every $n$. So for small $\eps$ there is $\delta'>0$ with
+\[ \hat Q_D(r)\ \ge\ \int K(\tau\om)\,d\mu_{D,r}(\om)-C\,r^{-2-\delta'} . \]
+
+\emph{Emptiness at infinity.} In the combination $\rho+\frac13(p_1+p_2+p_3)$, with $p_i=\ev{T(e_i,e_i)}$, the mass term cancels, and so does every constant times $g_{ab}$: it is $\mathsf a+\frac13\mathsf b$ up to $O(r^{-2-\delta'})$. By (\ref{sce}) and (A$_\delta$) it is $O(r^{-2-\delta})$. So $r^2\mu_{D,r}(B)\to0$ for all $D=e_a$ and compact $B\subset(-\infty,0)$.
+
+\emph{Inwards.} Let $B\subset(-\infty,-m)$ be compact and $w=\min_B|\om|>m$. Now $\psi_B''=(V+m^2F-H^2)\psi_B$ with $V=r''/r+l(l+1)F/r^2$. Let
+\[ e=\ip{\psi_B}{(H^2-m^2F-V)\psi_B}+\norm{\psi_B'}^2,\qquad e'=-(m^2F+V)'\,\norm{\psi_B}^2 . \]
+By (A$_\delta$) $(m^2F+V)'=O(r^{-1-\delta})$ is integrable, and $e\ge\frac12(w^2-m^2)\norm{\psi_B}^2$ for $x\ge x_1$. Since $e\to0$ at infinity, $e=0$ and $\psi_B=0$ for $x\ge x_1$. By uniqueness for the ordinary differential equation $\psi_B=0$ for all $x$. Hence $P_{(-\infty,-m)}\psi_{lm}\Om=0$.
+
+\emph{Horizon.} Lemma~\ref{L4} is unchanged, because $m^2F$ vanishes at the horizon like the other terms of the potential. By Lemma~\ref{L5} the limit measure is $p|\tilde f|^2d\om$, which is positive on $(-\infty,-m)$. This is a contradiction, so $\kappa=0$.
+
+\subsection{Several fields together}
+For massless scalar fields with $\xi=0$, $\rho+\frac13\sum p_i=\mathsf a+\frac13\mathsf b$; for the electromagnetic and the massless Dirac field it is $\frac43\rho$, up to local terms. So for the sum of the stress tensors of finitely many such fields, with massive scalar fields included, $\rho+\frac13\sum p_i$ is a sum of positive terms up to $O(r^{-2-\delta'})$. By (\ref{sce}) and (A$_\delta$) each of them is $O(r^{-2-\delta'})$ for some $\delta'>0$, and the argument for any one of the fields gives $\kappa=0$. This proves Theorem~\ref{D}. \qed
+
+\section{Controls}\label{sec:controls}
+Well-known examples satisfy most of the hypotheses. In each example another hypothesis must fail, and the list shows which one.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Hartle--Hawking state, Schwarzschild.} $\kappa>0$, regular, stationary, no flux. The density tends to a positive constant, so $r^2\rho\to\infty$; (E) and (A) do not hold together.
+\item \emph{Unruh state, Schwarzschild.} Regular at the future horizon, stationary. $4\pi r^2\rho$ tends to Hawking's luminosity, so (E) and (A) do not hold together; moreover there is a flux.
+\item \emph{Boulware state, Schwarzschild.} This is the static vacuum. $r^2\rho\to0$, but the state is not of Hadamard type at the horizon, and Lemma~\ref{L4} fails.
+\item \emph{A hole in a box, or in anti-de Sitter space.} There is no region with (A), and $e(x)$ in Lemma~\ref{L3} need not tend to zero anywhere. Approximate static solutions in a finite cavity are in the literature \cite{Yo,AHWY}.
+\item \emph{Holes with $\kappa=0$.} There is no contradiction, see the remark in Section~\ref{sec:proof}. For the Boulware state at extremal horizons see \cite{ABOP}.
+\item \emph{A star without horizon.} Lemmas~\ref{L1}--\ref{L3} apply, Lemma~\ref{L4} does not. The result is Corollary~\ref{star}.
+\item \emph{A two-point function that is not positive} can have $\ev{T_{ab}}=0$, see Section~\ref{sec:mean}.
+\end{itemize}
+
+\section{What remains open}\label{sec:open}
+\emph{Rotation.} For a stationary rotating hole there is in general no static frame everywhere outside the hole, the occupation at the horizon depends on $\om-m\Omega_H$ with the angular velocity $\Omega_H$ of the horizon and the angular momentum $m$, and the reduced equation at fixed $m$ contains terms of first order. A theorem of Rellich type for this equation would be needed. This case is open.
+
+\emph{Holes that change slowly.} The physically most interesting statement would be quantitative: a hole with $\kappa>0$ in surroundings of small density loses mass at a rate bounded below. Nothing of this kind is proved here.
+
+\emph{Further questions.} (i) Theorem~\ref{N} for $\xi\ne0$, without a rate of decay, and for other fields; Theorem~\ref{C} for $\xi\ne0$ and without spherical symmetry. (ii) The weakest form of asymptotic flatness, in particular finite mass without control of derivatives. This is connected with the unstable solutions of the semiclassical equation, see \cite{GMMP}. (iii) Interacting fields and gravitons. (iv) Massive fields with $\xi\neq0$ and massive Dirac fields. (v) Whether static, asymptotically flat solutions with $\kappa=0$ exist. (vi) The best constants in Theorem~\ref{B}.
+
+\section*{Program and assistance}
+The proofs are by hand and do not use a computer. The program \texttt{programs/density.py} computes the numbers of Sections~\ref{sec:mean} and \ref{sec:density} in floating-point arithmetic, with the controls that are listed in its output (conservation of the flux, limits of low and high frequency, the minimum in (\ref{min}) against random correlated states, Page's luminosity). It proves nothing.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{Al} F.~D.~Alves, A generalization of the Fredenhagen--Haag derivation of Hawking radiation for a class of Vaidya space-times, arXiv:2608.03066.
+\bibitem{AHT} P.~R.~Anderson, W.~A.~Hiscock, B.~E.~Taylor, Do semiclassical zero temperature black holes exist?, Phys.\ Rev.\ Lett.\ 85 (2000) 2438, arXiv:gr-qc/0002007.
+\bibitem{AHWY} P.~R.~Anderson, W.~A.~Hiscock, J.~Whitesell, J.~W.~York, Semiclassical black hole in thermal equilibrium with a nonconformal scalar field, Phys.\ Rev.\ D 50 (1994) 6427.
+\bibitem{Aro} N.~Aronszajn, A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order, J.\ Math.\ Pures Appl.\ 36 (1957) 235--249.
+\bibitem{Ar1} J.~Arrechea, C.~Barcel\'o, R.~Carballo-Rubio, L.~J.~Garay, Schwarzschild geometry counterpart in semiclassical gravity, Phys.\ Rev.\ D 101 (2020) 064059, arXiv:1911.03213.
+\bibitem{Ar2} J.~Arrechea, C.~Barcel\'o, R.~Carballo-Rubio, L.~J.~Garay, Ultracompact horizonless objects in order-reduced semiclassical gravity, Phys.\ Rev.\ D 109 (2024) 104056, arXiv:2310.12668.
+\bibitem{ABOP} J.~Arrechea, C.~Breen, A.~Ottewill, P.~Pisani, Renormalized stress-energy tensor for scalar fields in the Boulware state with applications to extremal black holes, arXiv:2409.04528.
+\bibitem{Ba1} R.~Balbinot, Hawking radiation and the back reaction: a first approach, Class.\ Quantum Grav.\ 1 (1984) 573.
+\bibitem{Ba2} R.~Balbinot, Black hole space-times and the semiclassical Einstein equations, Nuovo Cimento B 100 (1987) 361--370.
+\bibitem{BV} P.~Boonserm, M.~Visser, Bounding the Bogoliubov coefficients, Ann.\ Phys.\ 323 (2008) 2779, arXiv:0801.0610.
+\bibitem{CF} S.~M.~Christensen, S.~A.~Fulling, Trace anomalies and the Hawking effect, Phys.\ Rev.\ D 15 (1977) 2088.
+\bibitem{DMP} C.~Dappiaggi, V.~Moretti, N.~Pinamonti, Rigorous construction and Hadamard property of the Unruh state in Schwarzschild spacetime, Adv.\ Theor.\ Math.\ Phys.\ 15 (2011) 355, arXiv:0907.1034.
+\bibitem{RM} A.~del R\'io, F.~J.~Mara\~n\'on-Gonz\'alez, Black-hole evaporation from the semiclassical Einstein equations in 3+1 dimensions, arXiv:2607.11737.
+\bibitem{dR} A.~del R\'io, The backreaction problem for black holes in semiclassical gravity, Gen.\ Relativ.\ Gravit.\ 57 (2025) 30.
+\bibitem{Fa} A.~Fabbri, S.~Farese, J.~Navarro-Salas, G.~J.~Olmo, Static quantum corrections to the Schwarzschild spacetime, J.\ Phys.\ Conf.\ Ser.\ 33 (2006) 457, arXiv:hep-th/0512179.
+\bibitem{FO} C.~J.~Fewster, L.~W.~Osterbrink, Quantum energy inequalities for the non-minimally coupled scalar field, J.\ Phys.\ A 41 (2008) 025402, arXiv:0708.2450.
+\bibitem{FP} C.~J.~Fewster, M.~J.~Pfenning, A quantum weak energy inequality for spin-one fields in curved space-time, J.\ Math.\ Phys.\ 44 (2003) 4480, arXiv:gr-qc/0303106.
+\bibitem{FS} C.~J.~Fewster, C.~J.~Smith, Absolute quantum energy inequalities in curved spacetime, Ann.\ Henri Poincar\'e 9 (2008) 425, arXiv:gr-qc/0702056.
+\bibitem{FH} K.~Fredenhagen, R.~Haag, On the derivation of Hawking radiation associated with the formation of a black hole, Commun.\ Math.\ Phys.\ 127 (1990) 273.
+\bibitem{FRW} H.~Friedrich, I.~R\'acz, R.~M.~Wald, On the rigidity theorem for spacetimes with a stationary event horizon or a compact Cauchy horizon, Commun.\ Math.\ Phys.\ 204 (1999) 691, arXiv:gr-qc/9811021.
+\bibitem{Fu} S.~A.~Fulling, Alternative vacuum states in static space-times with horizons, J.\ Phys.\ A 10 (1977) 917.
+\bibitem{GMMP} S.~Galanda, P.~Meda, S.~Murro, N.~Pinamonti, The semiclassical Einstein--Klein--Gordon system: asymptotic analysis of Minkowski spacetime, arXiv:2604.01047.
+\bibitem{Ge} C.~G\'erard, The Hartle--Hawking--Israel state on stationary black hole spacetimes, arXiv:1806.07645.
+\bibitem{GMS} S.~E.~Gralla, M.~Mizuno, S.~Salamat, Universality of the Unruh state, arXiv:2612.17146.
+\bibitem{HNS} R.~Haag, H.~Narnhofer, U.~Stein, On quantum field theory in gravitational background, Commun.\ Math.\ Phys.\ 94 (1984) 219.
+\bibitem{Ha} S.~W.~Hawking, Particle creation by black holes, Commun.\ Math.\ Phys.\ 43 (1975) 199.
+\bibitem{HW} S.~Hollands, R.~M.~Wald, Local Wick polynomials and time ordered products of quantum fields in curved spacetime, Commun.\ Math.\ Phys.\ 223 (2001) 289, arXiv:gr-qc/0103074.
+\bibitem{IS} K.~Ito, E.~Skibsted, Stationary scattering theory on manifolds, I, arXiv:1602.07488 (we quote version 2; published in J.\ Funct.\ Anal.\ with the title ``Radiation condition bounds on manifolds with ends'').
+\bibitem{JV} D.~Janssen, R.~Verch, Hadamard states on spherically symmetric characteristic surfaces, the semi-classical Einstein equations and the Hawking effect, Class.\ Quantum Grav.\ 40 (2023) 045002, arXiv:2209.00577.
+\bibitem{JA1} B.~A.~Ju\'arez-Aubry, Semiclassical gravity in static spacetimes as a constrained initial value problem, Ann.\ Henri Poincar\'e 23 (2022) 1451, arXiv:2011.05947.
+\bibitem{JA2} B.~A.~Ju\'arez-Aubry, A new class of semiclassical gravity solutions, gravitational quantum stealths and regular Cauchy horizons, Phys.\ Lett.\ B 875 (2026) 140349, arXiv:2412.08402.
+\bibitem{JA3} B.~A.~Ju\'arez-Aubry, Recent developments in semiclassical gravity, J.\ Phys.\ Conf.\ Ser.\ 3177 (2026) 012141, arXiv:2509.02051.
+\bibitem{KL} B.~S.~Kay, U.~Lupo, Non-existence of isometry-invariant Hadamard states for a Kruskal black hole in a box and for massless fields on 1+1 Minkowski spacetime with a uniformly accelerating mirror, Class.\ Quantum Grav.\ 33 (2016) 215001, arXiv:1502.06582.
+\bibitem{KW} B.~S.~Kay, R.~M.~Wald, Theorems on the uniqueness and thermal properties of stationary, nonsingular, quasifree states on spacetimes with a bifurcate Killing horizon, Phys.\ Rep.\ 207 (1991) 49.
+\bibitem{KPV} F.~Kurpicz, N.~Pinamonti, R.~Verch, Temperature and entropy--area relation of quantum matter near spherically symmetric outer trapping horizons, Lett.\ Math.\ Phys.\ 111 (2021) 110, arXiv:2102.11547.
+\bibitem{LT} D.~A.~Lowe, L.~Thorlacius, Breakdown of semiclassical gravity in four-dimensional black hole evaporation, JHEP 07 (2026) 226, arXiv:2605.00780.
+\bibitem{Ma} P.~Marecki, Bounds on the energy densities of ground states on static spacetimes of compact objects, arXiv:gr-qc/0507089.
+\bibitem{MPRZ} P.~Meda, N.~Pinamonti, S.~Roncallo, N.~Zangh\`i, Evaporation of four-dimensional dynamical black holes sourced by the quantum trace anomaly, Class.\ Quantum Grav.\ 38 (2021) 195022, arXiv:2103.02057.
+\bibitem{MP} V.~Moretti, N.~Pinamonti, State independence for tunneling processes through black hole horizons and Hawking radiation, Commun.\ Math.\ Phys.\ 309 (2012) 295, arXiv:1011.2994.
+\bibitem{Pa} D.~N.~Page, Particle emission rates from a black hole: massless particles from an uncharged, nonrotating hole, Phys.\ Rev.\ D 13 (1976) 198.
+\bibitem{Ra} M.~J.~Radzikowski, Micro-local approach to the Hadamard condition in quantum field theory on curved space-time, Commun.\ Math.\ Phys.\ 179 (1996) 529.
+\bibitem{SV} H.~Sahlmann, R.~Verch, Microlocal spectrum condition and Hadamard form for vector-valued quantum fields in curved spacetime, Rev.\ Math.\ Phys.\ 13 (2001) 1203, arXiv:math-ph/0008029.
+\bibitem{Sa1} K.~Sanders, On the construction of Hartle--Hawking--Israel states across a static bifurcate Killing horizon, Lett.\ Math.\ Phys.\ 105 (2015) 575, arXiv:1310.5537.
+\bibitem{Sa2} K.~Sanders, Static symmetric solutions of the semi-classical Einstein--Klein--Gordon system, Ann.\ Henri Poincar\'e 23 (2022) 1321, arXiv:2007.14311.
+\bibitem{Sm} C.~J.~Smith, An absolute quantum energy inequality for the Dirac field in curved spacetime, Class.\ Quantum Grav.\ 24 (2007) 4733, arXiv:0705.2203.
+\bibitem{THA} B.~E.~Taylor, W.~A.~Hiscock, P.~R.~Anderson, Semiclassical charged black holes with a quantized massive scalar field, Phys.\ Rev.\ D 61 (2000) 084021, arXiv:gr-qc/9911119.
+\bibitem{Yo} J.~W.~York, Black hole in thermal equilibrium with a scalar field: the back-reaction, Phys.\ Rev.\ D 31 (1985) 775.
+\end{thebibliography}
+\end{document}

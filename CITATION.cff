@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these results or the program, please cite them as below."
+title: "Asymptotically flat static black holes with non-zero surface gravity do not solve the semiclassical Einstein equation"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-30
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-no-static-warm-black-hole"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Asymptotically flat static black holes with non-zero surface gravity do not solve the semiclassical Einstein equation"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-no-static-warm-black-hole"
